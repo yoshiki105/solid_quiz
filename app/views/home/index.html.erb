@@ -1,0 +1,42 @@
+<div class="text-center py-8">
+  <h1 class="text-4xl font-extrabold text-indigo-700 mb-2">SOLID原則クイズ</h1>
+  <p class="text-gray-500 mb-8">悪いRubyコードを見て、どのSOLID原則に違反しているか当てよう！</p>
+
+  <p class="text-sm font-semibold text-gray-500 mb-3">出題順を選んでスタート</p>
+
+  <div class="flex gap-4 justify-center">
+    <%= form_with url: quiz_sessions_path, method: :post do |f| %>
+      <button type="submit" name="ordered" value="0"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow transition">
+        ランダムで始める
+      </button>
+    <% end %>
+
+    <%= form_with url: quiz_sessions_path, method: :post do |f| %>
+      <button type="submit" name="ordered" value="1"
+        class="bg-white border-2 border-indigo-300 hover:border-indigo-500 text-indigo-700 font-semibold px-6 py-3 rounded-xl shadow transition">
+        固定順で始める
+      </button>
+    <% end %>
+  </div>
+</div>
+
+<% if @play_count > 0 %>
+  <div class="mt-10 bg-white rounded-2xl shadow p-6">
+    <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">過去の成績</h2>
+    <div class="flex gap-8 justify-center text-center">
+      <div>
+        <p class="text-3xl font-bold text-indigo-600"><%= @best_score %><span class="text-lg text-gray-400">/10</span></p>
+        <p class="text-xs text-gray-500 mt-1">最高スコア</p>
+      </div>
+      <div>
+        <p class="text-3xl font-bold text-orange-500">🔥<%= @best_streak %></p>
+        <p class="text-xs text-gray-500 mt-1">最高ストリーク</p>
+      </div>
+      <div>
+        <p class="text-3xl font-bold text-gray-700"><%= @play_count %></p>
+        <p class="text-xs text-gray-500 mt-1">プレイ回数</p>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Solid Quiz" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/ruby.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => hljs.highlightAll());
+      document.addEventListener("turbo:load", () => hljs.highlightAll());
+    </script>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <header class="bg-white shadow-sm">
+      <div class="<%= content_for?(:wide) ? 'max-w-6xl' : 'max-w-2xl' %> mx-auto px-4 py-4 flex items-center justify-between">
+        <%= link_to root_path, class: "text-xl font-bold text-indigo-700 tracking-tight" do %>
+          SOLID Quiz
+        <% end %>
+        <span class="text-xs text-gray-400">オブジェクト指向設計実践ガイドより</span>
+      </div>
+    </header>
+    <main class="<%= content_for?(:wide) ? 'max-w-6xl' : 'max-w-2xl' %> mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>

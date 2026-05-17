@@ -1,0 +1,42 @@
+<div class="text-center mb-8">
+  <h1 class="text-3xl font-extrabold text-gray-800 mb-4">クイズ完了！</h1>
+  <p class="text-7xl font-extrabold text-indigo-600 mb-1">
+    <%= @quiz_session.score %><span class="text-3xl text-gray-400"> / <%= @quiz_session.total_questions %></span>
+  </p>
+  <p class="text-gray-500 mb-2">正解率 <%= (@quiz_session.score.to_f / @quiz_session.total_questions * 100).round %>%</p>
+  <% if @quiz_session.best_streak > 0 %>
+    <p class="text-orange-500 font-semibold">最高ストリーク 🔥<%= @quiz_session.best_streak %></p>
+  <% end %>
+</div>
+
+<div class="bg-white rounded-2xl shadow p-6 mb-6">
+  <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">問題別振り返り</h2>
+  <ul class="divide-y divide-gray-100">
+    <% @attempts.each do |attempt| %>
+      <li class="py-3 flex items-start gap-3">
+        <span class="text-lg mt-0.5"><%= attempt.is_correct ? "✅" : "❌" %></span>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-gray-800 truncate"><%= attempt.question.title %></p>
+          <% unless attempt.is_correct %>
+            <p class="text-xs text-gray-500">
+              あなた: <span class="text-red-500"><%= Question::PRINCIPLE_LABELS[attempt.selected_principle]&.split(":").first %></span>
+              → 正解: <span class="text-indigo-600 font-medium"><%= Question::PRINCIPLE_LABELS[attempt.question.violated_principle]&.split(":").first %></span>
+            </p>
+          <% end %>
+        </div>
+        <span class="text-xs text-gray-400 shrink-0"><%= attempt.question.violated_principle[0].upcase %></span>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<div class="flex gap-3">
+  <%= link_to new_quiz_session_path,
+        class: "flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition" do %>
+    もう一度プレイ
+  <% end %>
+  <%= link_to root_path,
+        class: "flex-1 text-center bg-white border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-3 rounded-xl transition" do %>
+    ホームへ
+  <% end %>
+</div>

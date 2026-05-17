@@ -1,0 +1,16 @@
+<h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">出題順を選んでください</h2>
+
+<%= form_with url: quiz_sessions_path, method: :post do |f| %>
+  <div class="grid gap-4">
+    <button type="submit" name="ordered" value="0"
+      class="w-full bg-white border-2 border-indigo-200 hover:border-indigo-500 rounded-xl p-6 text-left transition group">
+      <p class="text-lg font-semibold text-gray-800 group-hover:text-indigo-700">ランダム</p>
+      <p class="text-sm text-gray-500 mt-1">毎回違う順番で出題されます</p>
+    </button>
+    <button type="submit" name="ordered" value="1"
+      class="w-full bg-white border-2 border-indigo-200 hover:border-indigo-500 rounded-xl p-6 text-left transition group">
+      <p class="text-lg font-semibold text-gray-800 group-hover:text-indigo-700">固定順</p>
+      <p class="text-sm text-gray-500 mt-1">本の章順に沿って出題されます</p>
+    </button>
+  </div>
+<% end %>
